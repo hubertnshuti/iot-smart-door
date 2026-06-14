@@ -52,9 +52,9 @@ TELEGRAM_CHAT_ID   = os.environ.get("TELEGRAM_CHAT_ID",   "your-chat-id")
 # ---------- SMS (Infobip) ----------
 SMS_ENABLED = True
 INFOBIP_BASE_URL = os.environ.get("INFOBIP_BASE_URL", "your-subdomain.api.infobip.com")
-INFOBIP_API_KEY  = os.environ.get("INFOBIP_API_KEY",  "your-infobip-api-key")
-SMS_SENDER = "ServiceSMS"
-SMS_TO     = os.environ.get("SMS_TO", "250780000000")
+INFOBIP_API_KEY  = os.environ.get("INFOBIP_API_KEY", "your-infobip-api-key")
+SMS_SENDER = "ServiceSMS"        # required test sender during free trial
+SMS_TO = os.environ.get("SMS_TO", "250780000000")   # your verified number
 
 # ---------- GRANT DURATION PRESETS (minutes) ----------
 GRANT_DURATION_PRESETS = [30, 60, 90, 120, 180, 240]

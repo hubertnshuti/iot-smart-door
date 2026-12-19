@@ -1,7 +1,7 @@
 # Lab Access Control — Python dependencies
 #
 # Cross-platform subset (Windows + Pi):
-#   pip install flask flask-socketio eventlet insightface onnxruntime opencv-python numpy requests werkzeug
+#   pip install flask flask-socketio eventlet insightface onnxruntime opencv-python numpy requests python-dotenv werkzeug
 #
 # Pi-only (skip on Windows — the app gracefully falls back to Mock implementations):
 #   pip install gpiozero lgpio picamera2
@@ -10,7 +10,7 @@
 #   pip install -r requirements.txt
 #
 # Minimal install on Windows dev machine (omit Pi-only lines):
-#   pip install flask flask-socketio eventlet insightface onnxruntime opencv-python numpy requests werkzeug
+#   pip install flask flask-socketio eventlet insightface onnxruntime opencv-python numpy requests python-dotenv werkzeug
 
 # ── Web framework ─────────────────────────────────────────────
 flask
@@ -25,6 +25,7 @@ numpy
 
 # ── HTTP / notifications ──────────────────────────────────────
 requests
+python-dotenv
 
 # ── Password hashing ──────────────────────────────────────────
 werkzeug

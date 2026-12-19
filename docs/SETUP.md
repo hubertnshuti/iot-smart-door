@@ -9,7 +9,7 @@ The system auto-detects the platform and uses:
 ### 1. Install dependencies (cross-platform subset)
 
 ```bash
-pip install flask flask-socketio eventlet insightface onnxruntime opencv-python numpy requests werkzeug
+pip install -r requirements.txt
 ```
 
 > `gpiozero`, `lgpio`, and `picamera2` are Pi-only. Do **not** install them on Windows —
@@ -43,19 +43,12 @@ they have no pre-created account so you can sign up with any password.
 The app defaults to **light theme**. Click the sun/moon toggle (top-right of every page)
 to switch to dark. The choice is persisted in `localStorage`.
 
-### 3. Environment variables (optional overrides)
+### 3. Secrets and overrides
 
-```bash
-set ADMIN_USERNAME=admin
-set ADMIN_PASSWORD=yourpassword
-set SECRET_KEY=change-me-in-production
-set EMAIL_FROM=you@gmail.com
-set EMAIL_PASSWORD=your-app-password
-set EMAIL_TO=you@gmail.com
-set TELEGRAM_BOT_TOKEN=your-token
-set TELEGRAM_CHAT_ID=your-chat-id
-set SMS_TO=250780000000
-```
+Copy `.env.example` to `.env` in the project root and fill in what you use.
+Admin credentials, `SECRET_KEY`, and the email / Telegram / SMS credentials
+are read from there (or from real environment variables). Any alert channel
+left blank stays disabled.
 
 Force mock implementations explicitly:
 
@@ -91,7 +84,8 @@ sudo apt install -y python3-picamera2 python3-lgpio libatlas-base-dev
 ```bash
 python3 -m venv --system-site-packages venv
 source venv/bin/activate
-pip install flask flask-socketio eventlet insightface onnxruntime opencv-python numpy requests werkzeug gpiozero lgpio
+pip install -r requirements.txt
+pip install gpiozero lgpio
 ```
 
 ### 4. Wire hardware
